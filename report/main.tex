@@ -1,0 +1,151 @@
+\documentclass[11pt,a4paper]{article}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{hyperref}
+\usepackage{cite}
+
+% Title information
+\title{\textbf{Shanghai Composite Index Prediction Using Dual Moving Average Model}}
+\author{Financial Data Analysis Project}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This paper presents a simple yet effective approach to predicting the Shanghai Composite Index using a dual moving average (DMA) model. We utilize one year of historical daily trading data to forecast the next seven trading days. The model employs short-term (5-day) and long-term (20-day) moving averages to identify market trends and generate predictions. Our analysis of real market data from December 2024 to December 2025 reveals a bearish signal with the index closing at 3897.71 points. The prediction suggests a gradual decline over the next week, with the index expected to reach approximately 3859.79 points by day seven.
+\end{abstract}
+
+\section{Introduction}
+
+Technical analysis plays a crucial role in financial market prediction, with moving averages being among the most widely used indicators. The Shanghai Composite Index, as one of China's primary stock market benchmarks, reflects the overall performance of stocks listed on the Shanghai Stock Exchange.
+
+This study implements a dual moving average model to predict short-term movements in the Shanghai Composite Index. The model's simplicity makes it computationally efficient while maintaining practical applicability for traders and analysts. Our objective is to provide a clear 7-day forecast based on historical price patterns and trend analysis.
+
+\section{Methodology}
+
+\subsection{Data Collection}
+
+We collected real historical data for the Shanghai Composite Index using the AKShare library, a specialized Python package for accessing Chinese financial market data. The dataset spans 252 trading days (approximately one year) from December 2024 to December 2025, including daily open, high, low, close prices, and trading volumes.
+
+\subsection{Dual Moving Average Model}
+
+The dual moving average model calculates two exponential moving averages with different time windows:
+
+\begin{equation}
+MA_{\text{short}}(t) = \frac{1}{n_s} \sum_{i=0}^{n_s-1} P(t-i)
+\end{equation}
+
+\begin{equation}
+MA_{\text{long}}(t) = \frac{1}{n_l} \sum_{i=0}^{n_l-1} P(t-i)
+\end{equation}
+
+where $P(t)$ is the closing price at time $t$, $n_s = 5$ (short window), and $n_l = 20$ (long window).
+
+\subsection{Signal Generation}
+
+The model generates trading signals based on the crossover of moving averages:
+
+\begin{itemize}
+    \item \textbf{Bullish Signal}: $MA_{\text{short}} > MA_{\text{long}}$ indicates upward momentum
+    \item \textbf{Bearish Signal}: $MA_{\text{short}} < MA_{\text{long}}$ indicates downward momentum
+\end{itemize}
+
+\subsection{Prediction Algorithm}
+
+The 7-day forecast is generated using a linear projection method that incorporates:
+
+\begin{equation}
+P_{\text{pred}}(t+1) = P(t) + \alpha \cdot \text{trend} + \beta \cdot \text{signal}
+\end{equation}
+
+where trend is calculated from the recent 10-day price movement, and signal represents the strength of the moving average crossover.
+
+\section{Results}
+
+\subsection{Current Market Status}
+
+As of December 2, 2025, the Shanghai Composite Index exhibits the following characteristics:
+
+\begin{table}[h]
+\centering
+\caption{Current Market Indicators}
+\begin{tabular}{@{}lc@{}}
+\toprule
+\textbf{Indicator} & \textbf{Value} \\ \midrule
+Close Price & 3897.71 \\
+MA5 (5-day) & 3887.95 \\
+MA20 (20-day) & 3939.36 \\
+Signal & Bearish \\
+\bottomrule
+\end{tabular}
+\label{tab:current}
+\end{table}
+
+The bearish signal indicates that the short-term moving average has crossed below the long-term moving average, suggesting potential downward pressure in the near term.
+
+\subsection{Seven-Day Forecast}
+
+The model predicts a gradual decline over the next seven trading days:
+
+\begin{table}[h]
+\centering
+\caption{7-Day Price Predictions}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+\textbf{Day} & \textbf{Predicted Price} & \textbf{Change} \\ \midrule
+1 & 3892.29 & -5.42 \\
+2 & 3886.88 & -5.41 \\
+3 & 3881.46 & -5.42 \\
+4 & 3876.04 & -5.42 \\
+5 & 3870.63 & -5.41 \\
+6 & 3865.21 & -5.42 \\
+7 & 3859.79 & -5.42 \\
+\bottomrule
+\end{tabular}
+\label{tab:predictions}
+\end{table}
+
+The forecast suggests a consistent daily decline of approximately 5.4 points, resulting in a cumulative decrease of 37.92 points (0.97\%) over the seven-day period.
+
+\subsection{Visual Analysis}
+
+Figure \ref{fig:prediction} illustrates the historical data with dual moving averages and the 7-day prediction. The top panel shows the full year of data, clearly depicting the recent peak around 4000 points followed by a correction. The bottom panel focuses on recent performance (60 days) and the predicted decline.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.95\textwidth]{prediction_result.png}
+\caption{Shanghai Index historical data with dual moving averages (top) and 7-day prediction (bottom)}
+\label{fig:prediction}
+\end{figure}
+
+\section{Discussion and Conclusion}
+
+The dual moving average model successfully identifies the current bearish trend in the Shanghai Composite Index. The analysis reveals that after reaching a peak above 4000 points, the market has entered a correction phase. The crossover of MA5 below MA20 confirms this bearish sentiment.
+
+\subsection{Model Limitations}
+
+While the model provides useful trend identification, it has several limitations:
+\begin{itemize}
+    \item Assumes linear continuation of recent trends
+    \item Does not account for external market shocks or news events
+    \item Lag inherent in moving average calculations
+    \item Simplified prediction mechanism without machine learning
+\end{itemize}
+
+\subsection{Conclusion}
+
+This study demonstrates that a simple dual moving average model can effectively identify market trends and provide short-term forecasts for the Shanghai Composite Index. The current bearish signal and predicted decline align with technical analysis principles. However, investors should use this model as one tool among many in their decision-making process, complementing it with fundamental analysis and risk management strategies.
+
+Future work could enhance the model by incorporating volume analysis, additional technical indicators, and machine learning techniques for more sophisticated pattern recognition.
+
+\end{document}
+
